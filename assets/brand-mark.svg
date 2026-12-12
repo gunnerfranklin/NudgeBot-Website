@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Nudge Bot mark">
+  <defs>
+    <linearGradient id="g" x1="14" y1="12" x2="104" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d5b8ff"/>
+      <stop offset=".45" stop-color="#9b5cff"/>
+      <stop offset="1" stop-color="#5427d8"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <path d="M17 91 29 29c1.6-8.4 11.9-12.3 18.8-7.1l43.7 33.2 7.1-27.2c1.5-5.7 7-9.2 12.7-8.1l-12 62.7c-1.6 8.1-11.1 12-17.9 7.3L37.3 56.2 30.1 84c-1.5 5.7-7 9.2-13.1 7Z" fill="url(#g)" filter="url(#glow)"/>
+</svg>
