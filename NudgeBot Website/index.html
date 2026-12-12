@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080711">
+  <meta name="description" content="Download Nudge Bot for Windows — plan tasks, organize your week, and stay on track.">
+  <title>Download Nudge Bot</title>
+  <link rel="icon" href="assets/robot-mark-white.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="download-only">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Nudge Bot"><img src="assets/robot-mark-white.png" alt="" class="brand-mark"><span class="brand-word">Nudge<span>Bot</span></span></a>
+      <span class="download-header-label">OFFICIAL WINDOWS DOWNLOAD</span>
+    </div>
+  </header>
+  <main class="download-portal container">
+    <section class="download-hero">
+      <div class="download-copy">
+        <div class="eyebrow"><span class="eyebrow-pulse"></span> PLAN · FOCUS · ACHIEVE</div>
+        <h1>Your next step starts <span class="gradient-text">here.</span></h1>
+        <p class="download-lead">Keep your tasks organized, plan your week, and get gentle reminders to stay on track — all from your Windows desktop.</p>
+        <a class="button button-primary download-cta" id="download-btn" href="https://github.com/gunnerfranklin/NudgeBot/releases/latest">Download for Windows <span aria-hidden="true">↓</span></a>
+        <p class="download-note" id="download-note">Downloads the installer from the latest official release. If it can't start, you'll be taken to the release page instead.</p>
+        <div class="download-facts"><span>✓ Windows desktop app</span><span>✓ Free to download</span><span>✓ Official release</span></div>
+      </div>
+      <div class="download-art" aria-hidden="true">
+        <div class="download-art-glow"></div>
+        <div class="download-app-tile"><img src="assets/robot-mark-white.png" alt=""><span>NUDGE BOT</span><small>STAY ON TRACK</small></div>
+        <div class="download-orbit orbit-one"></div><div class="download-orbit orbit-two"></div>
+        <div class="download-float-card"><span class="float-check">✓</span><span><b>One step at a time.</b><small>Make progress every day.</small></span></div>
+      </div>
+    </section>
+    <section class="download-details">
+      <div class="download-detail"><span class="detail-icon">▦</span><div><h2>Plan your day</h2><p>Organize tasks, priorities, categories, and due dates.</p></div></div>
+      <div class="download-detail"><span class="detail-icon">◷</span><div><h2>Stay on track</h2><p>Get customizable reminders when you need a nudge.</p></div></div>
+      <div class="download-detail"><span class="detail-icon">↗</span><div><h2>See your progress</h2><p>Track completed tasks and build consistency.</p></div></div>
+    </section>
+    <section class="download-footnote" id="install-help" style="margin:0 0 20px"><span class="footnote-icon">i</span><p style="font-size:.85rem"><b>After you download:</b> open <b>Setup.exe</b> and Nudge Bot installs in a few seconds. Windows may show a blue "Windows protected your PC" box because the app isn't code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>. The first time you open the app, create a free account with your email and confirm it from the message we send.</p></section>
+    <section class="release-panel">
+      <div><span class="release-label">DOWNLOADS & UPDATES</span><h2>Always get the official version.</h2><p>New installers and release notes will be published on the official GitHub Releases page.</p></div>
+      <a class="button button-secondary" href="https://github.com/gunnerfranklin/NudgeBot/releases">View all releases <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer download-footer"><div class="container footer-bottom"><span>© 2026 Nudge Bot</span><a href="https://github.com/gunnerfranklin/NudgeBot" target="_blank" rel="noopener noreferrer">GitHub project ↗</a></div></footer>
+<script>
+(() => {
+  const btn = document.getElementById('download-btn'), note = document.getElementById('download-note');
+  fetch('https://api.github.com/repos/gunnerfranklin/NudgeBot/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(rel => {
+      const file = (rel.assets || []).find(a => /setup\.exe$/i.test(a.name));
+      if (!file) return;
+      btn.href = file.browser_download_url;
+      note.textContent = 'Version ' + String(rel.tag_name).replace(/^v/i, '') + ' \u00b7 ' + Math.round(file.size / 1048576) + ' MB \u00b7 Windows 10 or 11 (64-bit)';
+    })
+    .catch(() => {}); // keeps the release-page link
+})();
+</script>
+</body>
+</html>
