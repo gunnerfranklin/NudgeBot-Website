@@ -1,41 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Your account — Nudge Bot</title>
-  <link rel="icon" href="assets/robot-mark-white.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    .account{min-height:calc(100vh - 82px);display:grid;place-items:center;padding:30px 0}
-    .account-card{width:min(400px,100%);padding:34px 30px;text-align:center;border:1px solid var(--stroke-strong);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
-    .account-card img{width:104px;margin:0 auto 12px}
-    .account-card h1{margin:0 0 8px;font-size:26px;letter-spacing:-.04em}
-    .account-card p{margin:0 0 6px;color:var(--muted)}
-    .account-card form{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-    .account-card input{font:inherit;padding:12px 14px;border-radius:11px;border:1px solid var(--stroke-strong);background:var(--bg-soft);color:var(--text)}
-    .account-card input:focus-visible{outline:2px solid var(--purple);outline-offset:1px}
-    .account-card button{border:0}
-    .account-card button:disabled{opacity:.6;cursor:default}
-    #err{min-height:1.4em;margin:0;color:#ff8fa8}
-    [hidden]{display:none!important}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nudge Bot</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 50% 0%,#2a1860 0%,#080711 70%) #080711;color:#f7f4ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .card{width:min(420px,100%);padding:36px 30px;text-align:center;border:1px solid rgba(182,143,255,.28);border-radius:22px;background:rgba(20,17,33,.85);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  .card img{width:96px;height:auto;margin:0 auto 14px;display:block}
+  h1{margin:0 0 10px;font-size:26px;letter-spacing:-.03em}
+  p{margin:0 0 6px;color:#aaa4bd;line-height:1.5}
+  form{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  input{font:inherit;padding:12px 14px;border-radius:11px;border:1px solid rgba(182,143,255,.28);background:#0d0b18;color:#f7f4ff}
+  input:focus-visible{outline:2px solid #9b5cff;outline-offset:1px}
+  button{font:inherit;font-weight:600;padding:12px 16px;border:0;border-radius:11px;color:#fff;background:linear-gradient(135deg,#9b5cff,#7c3aed);cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  #err{min-height:1.4em;margin:0;color:#ff8fa8}
+  [hidden]{display:none!important}
+</style>
 </head>
 <body>
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Nudge Bot"><img src="assets/robot-mark-white.png" alt="" class="brand-mark"><span class="brand-word">Nudge<span>Bot</span></span></a></div></header>
-  <main class="account container"><div class="account-card">
-    <img src="assets/robot-mark-white.png" alt="">
+  <div class="card">
+    <img alt="Nudge Bot" src="data:image/png;base64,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">
     <h1 id="title">Nudge Bot</h1>
     <p id="msg"></p>
     <form id="form" hidden>
       <input id="pw" type="password" placeholder="New password" minlength="6" required autocomplete="new-password" aria-label="New password">
       <input id="pw2" type="password" placeholder="Repeat new password" minlength="6" required autocomplete="new-password" aria-label="Repeat new password">
-      <button class="button button-primary" id="btn">Change password</button>
+      <button id="btn">Change password</button>
       <p id="err" role="alert"></p>
     </form>
-  </div></main>
+  </div>
 <script>
 // Both values are public by design. Use the same ones as supabase.json in the app. Never use the secret key.
 const SUPABASE_URL = "https://orvwpsqpacjalakuofos.supabase.co";
@@ -49,8 +47,8 @@ function say(title, msg) { $('title').textContent = title; $('msg').textContent 
 
 if (failure) say('That link did not work', failure.replace(/\+/g, ' ') + ' Go back to Nudge Bot and try again.');
 else if (token && type === 'recovery') { say('Choose a new password', 'Type it twice, then go back to Nudge Bot and sign in.'); $('form').hidden = false; }
-else if (token) say('Email confirmed', 'You can close this tab and sign in to Nudge Bot.');
-else say('Nudge Bot', 'Open the link from your email to confirm your account or reset your password.');
+else if (token) say('Email confirmed', 'Your account is confirmed. You can close this tab and sign in to Nudge Bot.');
+else say("You're all set", 'If you just confirmed your email, your account is ready. You can close this tab and sign in to Nudge Bot.');
 
 $('form').onsubmit = async e => {
   e.preventDefault();
@@ -65,7 +63,7 @@ $('form').onsubmit = async e => {
     });
     if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.msg || j.message || 'Something went wrong.'); }
     $('form').hidden = true;
-    say('Password changed', 'Go back to Nudge Bot and sign in with your new password.');
+    say('Password changed', 'You can close this tab and sign in to Nudge Bot with your new password.');
   } catch (err) {
     $('err').textContent = err.message === 'Failed to fetch' ? 'Could not reach the server. Check your internet.' : err.message;
     $('btn').disabled = false;
