@@ -8,6 +8,7 @@
   <title>Download Nudge Bot</title>
   <link rel="icon" href="assets/robot-mark-white.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body class="download-only">
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -15,18 +16,18 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Nudge Bot"><img src="assets/robot-mark-white.png" alt="" class="brand-mark"><span class="brand-word">Nudge<span>Bot</span></span></a>
-      <span class="download-header-label">OFFICIAL WINDOWS DOWNLOAD</span>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button><nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a class="nav-link active" href="index.html">Home</a><a class="nav-link" href="index.html#download">Download</a><a class="nav-link" href="support.html">Support</a><a class="button button-small button-primary nav-button" href="https://github.com/gunnerfranklin/NudgeBot/issues" target="_blank" rel="noopener noreferrer">Get help <span aria-hidden="true">↗</span></a></nav>
     </div>
   </header>
   <main class="download-portal container">
-    <section class="download-hero">
+    <section class="download-hero" id="download">
       <div class="download-copy">
         <div class="eyebrow"><span class="eyebrow-pulse"></span> PLAN · FOCUS · ACHIEVE</div>
         <h1>Your next step starts <span class="gradient-text">here.</span></h1>
         <p class="download-lead">Keep your tasks organized, plan your week, and get gentle reminders to stay on track — all from your Windows desktop.</p>
         <a class="button button-primary download-cta" id="download-btn" href="https://github.com/gunnerfranklin/NudgeBot/releases/latest">Download for Windows <span aria-hidden="true">↓</span></a>
         <p class="download-note" id="download-note">Downloads the installer from the latest official release. If it can't start, you'll be taken to the release page instead.</p>
-        <div class="download-facts"><span>✓ Windows desktop app</span><span>✓ Free plan, or Pro for $4.99/month</span><span>✓ Official release</span></div>
+        <div class="download-facts"><span>✓ Windows desktop app</span><span>✓ Free to download</span><span>✓ Official release</span></div>
       </div>
       <div class="download-art" aria-hidden="true">
         <div class="download-art-glow"></div>
@@ -46,7 +47,7 @@
       <a class="button button-secondary" href="https://github.com/gunnerfranklin/NudgeBot/releases">View all releases <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-  <footer class="site-footer download-footer"><div class="container footer-bottom"><span>© 2026 Nudge Bot · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span><a href="https://github.com/gunnerfranklin/NudgeBot" target="_blank" rel="noopener noreferrer">GitHub project ↗</a></div></footer>
+  <footer class="site-footer download-footer"><div class="container footer-bottom"><span>© 2026 Nudge Bot</span><a href="support.html">Support</a><a href="https://github.com/gunnerfranklin/NudgeBot" target="_blank" rel="noopener noreferrer">GitHub project ↗</a></div></footer>
 <script>
 (() => {
   const btn = document.getElementById('download-btn'), note = document.getElementById('download-note');
